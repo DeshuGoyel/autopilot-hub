@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EOR vs. Contractor Cost Calculator (2026) | Deel, Rippling, Gusto</title>
+  <meta name="description" content="Calculate monthly and annual global payroll fees, FX transfer costs, and refundable EOR deposits across Deel, Rippling, and Gusto in 7 currencies." />
+  <link rel="canonical" href="https://deshugoyel.github.io/autopilot-hub/eor-vs-contractor-calculator.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does Deel charge for EOR vs contractors in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As of December 2026, Deel lists Contractor Management from $49 per contractor per month, Contractor of Record (COR) from $325 per hire per month, and Employer of Record (EOR) from $599 per employee per month. EOR contracts require a refundable deposit of 1 to 1.5 months of total monthly charges unless Early Invoicing is used."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Rippling's starting EOR price in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rippling lists Global EOR starting at $499 per employee per month across 115+ countries. Final pricing varies by country and modules."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Gusto charge a monthly fee per international contractor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Gusto charges a US base plan fee ($49, $80, or $180/month) plus a per-payment fee: $5 for US bank accounts, 0.75%-1.5% (min $15, max $100) for USD local bank transfers, 1.5%-2% for local currency bank transfers, 1.5% for Wise or crypto wallets, and 2% for India UPI, GCash, or Maya."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f5f7f9;
+      --line: #dfe3e8;
+      --line-dark: #c4cbd3;
+      --text: #17202a;
+      --text-muted: #52606d;
+      --text-light: #7b8794;
+      --blue: #0052cc;
+      --blue-hover: #0043a8;
+      --blue-bg: #eef4fc;
+      --green: #0e7a4b;
+      --green-bg: #eaf6f0;
+      --amber: #9a4a06;
+      --amber-bg: #fdf5eb;
+      --amber-line: #f0d1ad;
+      --radius: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Compact product navbar */
+    .nav {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.015em;
+    }
+    .brand-sq {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--blue);
+      display: inline-block;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.875rem;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+    .curr-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .curr-picker label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .curr-picker select {
+      border: 1px solid var(--line-dark);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    /* Main container */
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Compact title row */
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .page-head h1 {
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+    }
+    .page-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .fx-chip {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fx-chip strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .fx-chip button {
+      background: none;
+      border: 0;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+    .fx-edit {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .fx-edit.open { display: inline-flex; }
+    .fx-edit input {
+      width: 82px;
+      border: 1px solid var(--line-dark);
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Calculator split */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Left form box */
+    .form-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .form-label-row label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line-dark);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .input-wrap:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.14);
+    }
+    .input-prefix, .input-suffix {
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #fafbfc;
+      border-right: 1px solid var(--line);
+    }
+    .input-suffix {
+      border-right: 0;
+      border-left: 1px solid var(--line);
+    }
+    .input-wrap input[type="number"] {
+      width: 100%;
+      border: 0;
+      padding: 8px 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin-top: 8px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .form-box select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line-dark);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 0.86rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .form-box select:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+    .field-help {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .sep {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 18px 0;
+    }
+
+    /* Right result area */
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .headline-figure .lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .headline-figure .big {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+    .headline-figure .sub {
+      font-size: 0.84rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      border: 1px solid var(--line-dark);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Quick stats row */
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    @media (max-width: 600px) {
+      .quick-stats { grid-template-columns: 1fr; gap: 10px; }
+    }
+    .qs .k {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .qs .v {
+      font-size: 1.12rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Stacked horizontal fee bars */
+    .chart-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chart-title-row h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sw {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .sw-plat { background: var(--blue); }
+    .sw-fx { background: #7aa7e8; }
+
+    .bar-list { margin-bottom: 22px; }
+    .bar-item { margin-bottom: 11px; }
+    .bar-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .bar-item-top strong { font-weight: 600; }
+    .bar-item-top .amt {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-bg {
+      height: 12px;
+      background: #edf0f3;
+      border-radius: 3px;
+      display: flex;
+      overflow: hidden;
+    }
+    .seg-plat { background: var(--blue); height: 100%; transition: width 0.2s ease; }
+    .seg-fx { background: #7aa7e8; height: 100%; transition: width 0.2s ease; }
+    .bar-item.is-best .seg-plat { background: var(--green); }
+    .bar-item.is-best .seg-fx { background: #6cc59b; }
+    .pill-low {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    /* Comparison table */
+    .tbl-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th {
+      background: var(--panel);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sub-type {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    /* Note box */
+    .note-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: var(--blue-bg);
+      border: 1px solid #d4e3f8;
+      font-size: 0.84rem;
+      color: #1b3a66;
+    }
+    .note-box.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-line);
+      color: var(--amber);
+    }
+
+    /* Actions */
+    .action-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line-dark);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--panel); }
+    .btn-blue {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .toast {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Bottom info */
+    .info-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 820px) {
+      .info-section { grid-template-columns: 1fr; }
+    }
+    .info-section h2 {
+      font-size: 1.05rem;
+      margin: 0 0 12px;
+    }
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    summary {
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    details p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 6px 0 2px;
+    }
+    .src-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .src-list strong { color: var(--text); }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--text-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="https://deshugoyel.github.io/autopilot-hub/">
+        <span class="brand-sq" aria-hidden="true"></span>
+        LedgerNorth
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#calculator">Calculator</a>
+          <a href="#comparison-table">Breakdown</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="curr-picker">
+          <label for="currencySelect">Currency</label>
+          <select id="currencySelect" aria-label="Select currency">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="CAD">CAD (CA$)</option>
+            <option value="AUD">AUD (A$)</option>
+            <option value="SGD">SGD (S$)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>EOR vs. Contractor Cost Calculator</h1>
+        <p>Compare published 2026 platform fees, FX transfer costs, and refundable deposits across Deel, Rippling, and Gusto.</p>
+      </div>
+      <div class="fx-chip">
+        <span>FX: <strong id="fxText">1 USD = $1.00</strong> (24 Dec 2026)</span>
+        <button type="button" id="fxEditBtn">Edit</button>
+        <span class="fx-edit" id="fxEditWrap">
+          <input type="number" id="fxCustom" step="0.0001" min="0.0001" aria-label="Custom FX rate" />
+          <button type="button" id="fxResetBtn">Reset</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="calc-grid" id="calculator">
+      <!-- Left Inputs -->
+      <aside class="form-box" aria-label="Inputs">
+        <div class="form-group">
+          <div class="form-label-row">
+            <label for="headcountNum">International workers</label>
+          </div>
+          <div class="input-wrap">
+            <input type="number" id="headcountNum" min="1" max="100" value="5" />
+            <span class="input-suffix">people</span>
+          </div>
+          <input type="range" id="headcountRange" min="1" max="50" value="5" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <label for="avgPayNum">Average monthly pay (USD base)</label>
+          </div>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="avgPayNum" min="500" max="30000" step="100" value="4500" />
+            <span class="input-suffix" id="avgPayConverted">$4,500</span>
+          </div>
+          <input type="range" id="avgPayRange" min="1000" max="15000" step="250" value="4500" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <label for="taxNum">Employer statutory burden (EOR)</label>
+          </div>
+          <div class="input-wrap">
+            <input type="number" id="taxNum" min="0" max="45" step="1" value="15" />
+            <span class="input-suffix">%</span>
+          </div>
+          <input type="range" id="taxRange" min="0" max="35" step="1" value="15" />
+          <div class="field-help">Taxes, pension, and mandatory benefits added to EOR plans only.</div>
+        </div>
+
+        <hr class="sep" />
+
+        <div class="form-group">
+          <div class="form-label-row"><label for="depositMonths">Deel EOR refundable deposit</label></div>
+          <select id="depositMonths">
+            <option value="1">1.0 month of monthly charges</option>
+            <option value="1.5" selected>1.5 months of monthly charges</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row"><label for="deelRail">Deel invoice funding method</label></div>
+          <select id="deelRail">
+            <option value="ach" selected>ACH / SEPA / Wire ($5 flat)</option>
+            <option value="card_us_eu">US / EU Card (2.9% + $0.30)</option>
+            <option value="card_other">Other Card (3.9% + $0.30)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row"><label for="gustoRail">Gusto contractor payout rail</label></div>
+          <select id="gustoRail">
+            <option value="local_bank" selected>Local currency bank (1.5%–2%, avg 1.75%)</option>
+            <option value="usd_bank">USD bank abroad (0.75%–1.5%, $15–$100)</option>
+            <option value="wise_crypto">Wise or crypto wallet (1.5%)</option>
+            <option value="upi_gcash">India UPI / GCash / Maya (2.0%)</option>
+            <option value="us_bank">US bank account ($5 / payment)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row"><label for="gustoPlan">Gusto US base plan</label></div>
+          <select id="gustoPlan">
+            <option value="49" selected>Simple ($49/mo)</option>
+            <option value="80">Plus ($80/mo)</option>
+            <option value="180">Premium ($180/mo)</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Right Results -->
+      <section>
+        <div class="result-head">
+          <div class="headline-figure">
+            <div class="lbl" id="hlLabel">Lowest annual platform &amp; payment fee</div>
+            <div class="big" id="hlValue">$0</div>
+            <div class="sub" id="hlVendor">—</div>
+          </div>
+          <div class="tabs" role="group" aria-label="View period">
+            <button type="button" class="tab-btn" data-period="monthly">Monthly</button>
+            <button type="button" class="tab-btn active" data-period="annual">Annual</button>
+          </div>
+        </div>
+
+        <div class="quick-stats">
+          <div class="qs">
+            <div class="k">Gross Payroll (<span class="p-word">Annual</span>)</div>
+            <div class="v" id="qsPayroll">$0</div>
+          </div>
+          <div class="qs">
+            <div class="k">Deel EOR Platform Fee</div>
+            <div class="v" id="qsDeelEor">$0</div>
+          </div>
+          <div class="qs">
+            <div class="k">Deel EOR Deposit (Refundable)</div>
+            <div class="v" id="qsDeposit">$0</div>
+          </div>
+        </div>
+
+        <div class="chart-title-row">
+          <h2>Platform fee vs. payment fee</h2>
+          <div class="legend">
+            <span><i class="sw sw-plat"></i>Platform fee</span>
+            <span><i class="sw sw-fx"></i>Funding / FX fee</span>
+          </div>
+        </div>
+        <div class="bar-list" id="barList"></div>
+
+        <div class="tbl-wrap" id="comparison-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Provider &amp; model</th>
+                <th class="num" id="thPlat">Platform / yr</th>
+                <th class="num" id="thFx">Funding / FX / yr</th>
+                <th class="num" id="thAll">All-in / yr</th>
+                <th class="num">Deposit</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="note-box" id="noteBox"></div>
+
+        <div class="action-row">
+          <div class="btn-group">
+            <button type="button" class="btn btn-blue" id="copyBtn">Copy summary</button>
+            <button type="button" class="btn" id="csvBtn">Download CSV</button>
+          </div>
+          <span class="toast" id="toast"></span>
+        </div>
+      </section>
+    </div>
+
+    <div class="info-section">
+      <div id="faq">
+        <h2>Frequently asked questions</h2>
+        <details open>
+          <summary>When should you use a Contractor of Record?</summary>
+          <p>When an international worker functions like a full-time employee (set schedule, exclusive role, company hardware) and you want to reduce misclassification exposure without moving immediately to a $499–$599/month EOR plan.</p>
+        </details>
+        <details>
+          <summary>Why is Gusto sometimes cheaper than Deel for contractors?</summary>
+          <p>Gusto charges $0/month per non-US contractor seat. On smaller invoices or $5 US bank transfers it beats Deel's flat $49/month fee, though on large local-currency payouts Gusto's 1.5%–2% FX fee can overtake a flat monthly seat fee.</p>
+        </details>
+        <details>
+          <summary>Is the EOR security deposit a sunk cost?</summary>
+          <p>No — it is refundable working capital returned after offboarding. It still matters for cashflow because 1 to 1.5 months of payroll, taxes, and fees is held upfront.</p>
+        </details>
+      </div>
+
+      <div>
+        <h2>Rates &amp; sources (December 2026)</h2>
+        <ul class="src-list">
+          <li><strong>Deel</strong> (deel.com/pricing): Contractors from $49/mo, COR from $325/mo, EOR from $599/mo; ACH/wire $5, US/EU card 2.9% + $0.30, other cards 3.9% + $0.30; EOR deposit 1–1.5 months.</li>
+          <li><strong>Rippling</strong> (rippling.com): Global EOR starting at $499/mo across 115+ countries; add-on modules and FX fees quoted separately.</li>
+          <li><strong>Gusto</strong> (gusto.com/product/pricing &amp; Help Center): US base plans $49/$80/$180/mo; $0/mo per non-US contractor; $5 US bank, 0.75%–1.5% USD local ($15–$100), 1.5%–2% local currency, 1.5% Wise/crypto, 2% India UPI/GCash/Maya.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <span>LedgerNorth</span>
+      <span>Published starting rates only. Not tax, legal, or worker classification advice.</span>
+    </footer>
+  </main>
+
+  <script>
+    const FX = {
+      USD: { rate: 1.0, sym: '$', loc: 'en-US' },
+      EUR: { rate: 0.9349, sym: '€', loc: 'en-IE' },
+      GBP: { rate: 0.7824, sym: '£', loc: 'en-GB' },
+      INR: { rate: 92.8614, sym: '₹', loc: 'en-IN' },
+      CAD: { rate: 1.4348, sym: 'CA$', loc: 'en-CA' },
+      AUD: { rate: 1.5353, sym: 'A$', loc: 'en-AU' },
+      SGD: { rate: 1.2989, sym: 'S$', loc: 'en-SG' }
+    };
+
+    const customFX = {};
+    let curr = 'USD';
+    let period = 'annual';
+    let lastModels = [];
+
+    const activeRate = () => customFX[curr] ?? FX[curr].rate;
+    const fmt = (usd) => new Intl.NumberFormat(FX[curr].loc, {
+      style: 'currency',
+      currency: curr,
+      maximumFractionDigits: 0
+    }).format(usd * activeRate());
+
+    function deelFunding(sub, rail) {
+      if (rail === 'ach') return 5;
+      if (rail === 'card_us_eu') return sub * 0.029 + 0.30;
+      return sub * 0.039 + 0.30;
+    }
+
+    function gustoPayout(n, pay, rail) {
+      if (rail === 'us_bank') return n * 5;
+      if (rail === 'usd_bank') return n * Math.min(100, Math.max(15, pay * 0.01125));
+      if (rail === 'wise_crypto') return n * pay * 0.015;
+      if (rail === 'upi_gcash') return n * pay * 0.02;
+      return n * pay * 0.0175;
+    }
+
+    function syncPair(numId, rangeId) {
+      const numEl = document.getElementById(numId);
+      const rngEl = document.getElementById(rangeId);
+      numEl.addEventListener('input', () => {
+        const v = Number(numEl.value);
+        if (!Number.isNaN(v)) rngEl.value = Math.min(Math.max(v, rngEl.min), rngEl.max);
+        render();
+      });
+      rngEl.addEventListener('input', () => {
+        numEl.value = rngEl.value;
+        render();
+      });
+    }
+
+    function render() {
+      const n = Math.max(1, Number(document.getElementById('headcountNum').value) || 1);
+      const pay = Math.max(0, Number(document.getElementById('avgPayNum').value) || 0);
+      const tax = Math.max(0, Number(document.getElementById('taxNum').value) || 0) / 100;
+      const depM = Number(document.getElementById('depositMonths').value);
+      const dRail = document.getElementById('deelRail').value;
+      const gRail = document.getElementById('gustoRail').value;
+      const gBase = Number(document.getElementById('gustoPlan').value);
+
+      const mult = period === 'annual' ? 12 : 1;
+      const suf = period === 'annual' ? '/yr' : '/mo';
+      const pWord = period === 'annual' ? 'Annual' : 'Monthly';
+
+      document.getElementById('avgPayConverted').textContent = curr === 'USD' ? 'USD' : fmt(pay);
+      document.getElementById('fxText').textContent = curr === 'USD'
+        ? '1 USD = $1.00'
+        : `1 USD = ${FX[curr].sym}${activeRate().toFixed(curr === 'INR' ? 2 : 4)}`;
+
+      document.getElementById('hlLabel').textContent = `Lowest ${pWord.toLowerCase()} platform & payment fee`;
+      document.querySelectorAll('.p-word').forEach((el) => { el.textContent = pWord; });
+      document.getElementById('thPlat').textContent = `Platform ${suf}`;
+      document.getElementById('thFx').textContent = `Funding / FX ${suf}`;
+      document.getElementById('thAll').textContent = `All-in ${suf}`;
+
+      const gross = n * pay;
+      const taxes = gross * tax;
+      const dFCon = deelFunding(gross + n * 49, dRail);
+      const dFCor = deelFunding(gross + n * 325, dRail);
+      const dFEor = deelFunding(gross + taxes + n * 599, dRail);
+      const gF = gustoPayout(n, pay, gRail);
+
+      const models = [
+        { id: 'deelCon', name: 'Deel Contractors', type: 'Contractor management', plat: n * 49 * mult, fx: dFCon * mult, all: (gross + n * 49 + dFCon) * mult, dep: 0 },
+        { id: 'gusto', name: 'Gusto Intl. Contractors', type: 'US base + per-payment fee', plat: gBase * mult, fx: gF * mult, all: (gross + gBase + gF) * mult, dep: 0 },
+        { id: 'deelCor', name: 'Deel Contractor of Record', type: 'Liability-shifted COR', plat: n * 325 * mult, fx: dFCor * mult, all: (gross + n * 325 + dFCor) * mult, dep: gross + n * 325 },
+        { id: 'rippling', name: 'Rippling EOR', type: 'Employer of Record (start)', plat: n * 499 * mult, fx: 0, all: (gross + taxes + n * 499) * mult, dep: 0 },
+        { id: 'deelEor', name: 'Deel EOR', type: 'Employer of Record (start)', plat: n * 599 * mult, fx: dFEor * mult, all: (gross + taxes + n * 599 + dFEor) * mult, dep: (gross + taxes + n * 599) * depM }
+      ].map((m) => ({ ...m, totalFee: m.plat + m.fx }));
+
+      lastModels = models;
+      const maxFee = Math.max(...models.map((m) => m.totalFee), 1);
+      const best = models.reduce((a, b) => (a.totalFee < b.totalFee ? a : b));
+      const eor = models.find((m) => m.id === 'deelEor');
+
+      document.getElementById('hlValue').textContent = fmt(best.totalFee) + suf;
+      document.getElementById('hlVendor').textContent = `${best.name} (${fmt(best.plat)} platform + ${fmt(best.fx)} payment fee)`;
+      document.getElementById('qsPayroll').textContent = fmt(gross * mult);
+      document.getElementById('qsDeelEor').textContent = fmt(eor.plat) + suf;
+      document.getElementById('qsDeposit').textContent = fmt(eor.dep);
+
+      document.getElementById('barList').innerHTML = models
+        .slice()
+        .sort((a, b) => a.totalFee - b.totalFee)
+        .map((m) => {
+          const pW = (m.plat / maxFee) * 100;
+          const fW = (m.fx / maxFee) * 100;
+          const isBest = m.id === best.id;
+          return `
+            <div class="bar-item ${isBest ? 'is-best' : ''}">
+              <div class="bar-item-top">
+                <span><strong>${m.name}</strong>${isBest ? '<span class="pill-low">Lowest</span>' : ''}</span>
+                <span class="amt">${fmt(m.totalFee)}${suf}</span>
+              </div>
+              <div class="bar-bg">
+                <div class="seg-plat" style="width:${pW}%"></div>
+                <div class="seg-fx" style="width:${fW}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      document.getElementById('tbody').innerHTML = models.map((m) => `
+        <tr>
+          <td><strong>${m.name}</strong><span class="sub-type">${m.type}</span></td>
+          <td class="num">${fmt(m.plat)}</td>
+          <td class="num">${m.fx > 0 ? fmt(m.fx) : 'Quote'}</td>
+          <td class="num"><strong>${fmt(m.all)}</strong></td>
+          <td class="num">${m.dep > 0 ? fmt(m.dep) : '—'}</td>
+        </tr>
+      `).join('');
+
+      const box = document.getElementById('noteBox');
+      if (n >= 10) {
+        box.className = 'note-box warn';
+        box.innerHTML = `<strong>Local entity check:</strong> At ${n} full-time EOR hires, platform fees reach <strong>${fmt(n * 499 * 12)}–${fmt(n * 599 * 12)}/year</strong> before salaries or taxes. If most hires are in one country, compare this against opening a local entity with payroll software (~${fmt(29)}/employee/mo).`;
+      } else {
+        box.className = 'note-box';
+        box.innerHTML = `With ${n} international worker${n === 1 ? '' : 's'}, EOR platform fees (${fmt(n * 499 * 12)}–${fmt(n * 599 * 12)}/year) are usually lower than maintaining a separate local legal entity.`;
+      }
+    }
+
+    syncPair('headcountNum', 'headcountRange');
+    syncPair('avgPayNum', 'avgPayRange');
+    syncPair('taxNum', 'taxRange');
+
+    document.getElementById('currencySelect').addEventListener('change', (e) => {
+      curr = e.target.value;
+      document.getElementById('fxCustom').value = activeRate();
+      render();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        period = btn.dataset.period;
+        render();
+      });
+    });
+
+    document.getElementById('fxEditBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('fxEditWrap');
+      wrap.classList.toggle('open');
+      if (wrap.classList.contains('open')) {
+        document.getElementById('fxCustom').value = activeRate();
+        document.getElementById('fxCustom').focus();
+      }
+    });
+    document.getElementById('fxCustom').addEventListener('input', (e) => {
+      const v = parseFloat(e.target.value);
+      if (v > 0) { customFX[curr] = v; render(); }
+    });
+    document.getElementById('fxResetBtn').addEventListener('click', () => {
+      delete customFX[curr];
+      document.getElementById('fxCustom').value = FX[curr].rate;
+      render();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const n = document.getElementById('headcountNum').value;
+      const lines = [
+        `EOR vs Contractor Estimate (${n} workers, ${period}, ${curr})`,
+        `FX: 1 USD = ${activeRate().toFixed(curr === 'INR' ? 2 : 4)} ${curr}`,
+        ...lastModels.map((m) => `${m.name}: Platform ${fmt(m.plat)} | Fee/FX ${fmt(m.fx)} | All-in ${fmt(m.all)}${m.dep ? ' | Deposit ' + fmt(m.dep) : ''}`)
+      ];
+      try { await navigator.clipboard.writeText(lines.join('\n')); } catch (e) {}
+      const t = document.getElementById('toast');
+      t.textContent = `Copied (${curr})`;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    });
+
+    document.getElementById('csvBtn').addEventListener('click', () => {
+      const r = activeRate();
+      const head = ['Provider', 'Model', `Platform (${curr})`, `Funding_FX (${curr})`, `All_In (${curr})`, `Deposit (${curr})`];
+      const rows = lastModels.map((m) => [
+        `"${m.name}"`, `"${m.type}"`,
+        Math.round(m.plat * r), Math.round(m.fx * r),
+        Math.round(m.all * r), Math.round(m.dep * r)
+      ]);
+      const csv = [head.join(','), ...rows.map((x) => x.join(','))].join('\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `eor-vs-contractor-${curr.toLowerCase()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    ['depositMonths', 'deelRail', 'gustoRail', 'gustoPlan'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', render);
+    });
+    render();
+  </script>
+</body>
+</html>
