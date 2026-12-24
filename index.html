@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerNorth — Independent Global Payroll &amp; EOR Calculators</title>
+  <meta name="description" content="Free, independent cost calculators for global hiring, Employer of Record (EOR) fees, international contractor payouts, and FX charges." />
+  <link rel="canonical" href="https://deshugoyel.github.io/autopilot-hub/" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f5f7f9;
+      --line: #dfe3e8;
+      --line-dark: #c4cbd3;
+      --text: #17202a;
+      --text-muted: #52606d;
+      --text-light: #7b8794;
+      --blue: #0052cc;
+      --blue-hover: #0043a8;
+      --green: #0e7a4b;
+      --green-bg: #eaf6f0;
+      --radius: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nav {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.015em;
+    }
+    .brand-sq {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--blue);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.875rem;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .intro {
+      max-width: 660px;
+      margin-bottom: 34px;
+    }
+    .intro h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin: 0 0 10px;
+    }
+    .intro p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    h2.sec-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .featured {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 24px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      background: #fff;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .featured-copy { max-width: 620px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .tag-live {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+    .tag-planned {
+      color: var(--text-muted);
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+    .featured h3 {
+      font-size: 1.2rem;
+      margin: 0 0 6px;
+    }
+    .featured p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .cta {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cta:hover { background: var(--blue-hover); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .tile {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--panel);
+    }
+    .tile h3 {
+      font-size: 0.96rem;
+      margin: 0 0 6px;
+    }
+    .tile p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 780px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    .about-grid p, .about-grid li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .about-grid ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      line-height: 1.7;
+    }
+    .about-grid strong { color: var(--text); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-sq" aria-hidden="true"></span>
+        LedgerNorth
+      </a>
+      <div class="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="intro">
+      <h1>Clear math for global payroll and hiring decisions</h1>
+      <p>Independent calculators built from published vendor rate cards so finance teams and founders can compare Employer of Record (EOR), contractor management, and FX payout costs before booking a sales call.</p>
+    </section>
+
+    <section id="tools">
+      <h2 class="sec-title">Available calculator</h2>
+      <div class="featured">
+        <div class="featured-copy">
+          <span class="tag tag-live">Live</span>
+          <h3>EOR vs. International Contractor Cost Calculator</h3>
+          <p>Compare Deel, Rippling, and Gusto monthly and annual fees, payment rail charges, refundable EOR security deposits, and local-entity breakeven across USD, EUR, GBP, INR, CAD, AUD, and SGD.</p>
+        </div>
+        <a class="cta" href="eor-vs-contractor-calculator.html">Open calculator</a>
+      </div>
+
+      <h2 class="sec-title">Upcoming calculators</h2>
+      <div class="grid">
+        <div class="tile">
+          <span class="tag tag-planned">Planned</span>
+          <h3>EOR Deposit Cashflow Planner</h3>
+          <p>Model upfront 1.0–1.5 month security deposits across staggered hiring schedules and multi-country payroll dates.</p>
+        </div>
+        <div class="tile">
+          <span class="tag tag-planned">Planned</span>
+          <h3>FX Payout Fee Comparator</h3>
+          <p>Compare bank wire, ACH/SEPA, card, and wallet transfer spreads for recurring international contractor invoices.</p>
+        </div>
+        <div class="tile">
+          <span class="tag tag-planned">Planned</span>
+          <h3>Local Entity vs. EOR Breakeven</h3>
+          <p>Estimate the headcount threshold where incorporating a local subsidiary offsets ongoing per-employee EOR fees.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-grid">
+      <div id="methodology">
+        <h2 class="sec-title">Methodology</h2>
+        <p>Every model starts from publicly listed vendor pricing pages and official help center documentation, verified and timestamped inside each tool. No affiliate placements or sponsored rankings are used in these base reference calculators.</p>
+        <ul>
+          <li><strong>Base math:</strong> Computed in USD from published starting rate cards.</li>
+          <li><strong>Currency conversion:</strong> Uses dated spot reference rates with an inline manual override.</li>
+          <li><strong>Exclusions:</strong> Custom enterprise discounts, country-specific severance rules, and local tax filings vary by quote.</li>
+        </ul>
+      </div>
+      <div id="about">
+        <h2 class="sec-title">About LedgerNorth</h2>
+        <p>LedgerNorth publishes focused, browser-only financial utilities for founders, operators, and finance leads hiring across borders. All calculations run directly in your browser — no inputs are stored or sent to a server.</p>
+        <p>Figures are provided strictly for planning and benchmarking purposes and do not constitute legal, tax, or worker classification advice.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>LedgerNorth &middot; Global Payroll Benchmarks</span>
+      <span>Updated December 2026</span>
+    </footer>
+  </main>
+</body>
+</html>
