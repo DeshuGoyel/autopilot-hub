@@ -4,15 +4,15 @@
 
 ## Core Tools & Calculators (GitHub Pages)
 - [LedgerNorth Calculator Hub](https://deshugoyel.github.io/autopilot-hub/): Central index of free client-side utility calculators built with verified 2026 pricing and statutory sources.
-- [EOR vs Contractor Calculator](https://www.google.com/search?q=https%3A%2F%2Fdeshugoyel.github.io%2Fautopilot-hub%2Feor-vs-contractor-calculator.html): Interactive comparison calculator for international contractor vs Employer of Record (EOR) total hiring cost.
+- [EOR vs Contractor Calculator](https://deshugoyel.github.io/autopilot-hub/eor-vs-contractor-calculator.html): Interactive comparison calculator for international contractor vs Employer of Record (EOR) total hiring cost.
 - [EOR Deposit Cashflow Planner](https://deshugoyel.github.io/autopilot-hub/eor-deposit-cashflow-planner.html): 12-month hiring ramp and refundable security deposit cashflow planner across 7 currencies using verified December 2026 pricing benchmarks.
 
 ## Verified Migration & Pricing-Trap Guides (Canonical GitHub Sources)
 - [Netlify 300-Credit Cap & Render 30-Day DB Trap: 2026 Migration Guide](https://github.com/DeshuGoyel/autopilot-hub/blob/main/guides/netlify-render-free-tier-traps-dec2026.md): Verified December 2026 limits for Netlify Free (300 credits/mo hard pause), Render Free Postgres (30-day expiry + 14-day grace), Cloudflare Workers/Pages Free, and Neon Postgres Free with copy-pasteable migration configs and edge-case fixes.
 
 ## Discovery & Machine-Readable Files
-- [Sitemap XML](https://www.google.com/search?q=https%3A%2F%2Fdeshugoyel.github.io%2Fautopilot-hub%2Fsitemap.xml)
-- [Robots Policy](https://www.google.com/search?q=https%3A%2F%2Fdeshugoyel.github.io%2Fautopilot-hub%2Frobots.txt)
+- [Sitemap XML](https://deshugoyel.github.io/autopilot-hub/sitemap.xml)
+- [Robots Policy](https://deshugoyel.github.io/autopilot-hub/robots.txt)
 - [GitHub Repository](https://github.com/DeshuGoyel/autopilot-hub)
 
 ## Editorial & Data Standards
