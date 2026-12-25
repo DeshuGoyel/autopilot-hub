@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FX Payout Fee Comparator (2026) | LedgerNorth</title>
+  <meta name="description" content="Compare international contractor payout fees and FX spreads across ACH/wire, USD local bank, local currency transfer, Wise/crypto, and card funding." />
+  <link rel="canonical" href="https://deshugoyel.github.io/autopilot-hub/fx-payout-fee-comparator.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LedgerNorth" />
+  <meta property="og:title" content="FX Payout Fee Comparator (2026) | LedgerNorth" />
+  <meta property="og:description" content="Compare international contractor payout fees and FX spreads across ACH/wire, USD local bank, local currency transfer, Wise/crypto, and card funding." />
+  <meta property="og:url" content="https://deshugoyel.github.io/autopilot-hub/fx-payout-fee-comparator.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="FX Payout Fee Comparator (2026) | LedgerNorth" />
+  <meta name="twitter:description" content="Compare international contractor payout fees and FX spreads across ACH/wire, USD local bank, local currency transfer, Wise/crypto, and card funding." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FX Payout Fee Comparator",
+    "url": "https://deshugoyel.github.io/autopilot-hub/fx-payout-fee-comparator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compare international contractor payout fees and FX spreads across ACH/wire, USD local bank, local currency transfer, Wise/crypto, and card funding.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "LedgerNorth", "url": "https://deshugoyel.github.io/autopilot-hub/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which international contractor payout rail is usually cheapest in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For US bank accounts or flat-rate USD ACH/wire funding, fixed $5 fees are cheapest on larger invoices. For local-currency payouts, percentage spreads (typically 0.75% to 2.0%) scale with invoice size, so flat fees win more decisively above ~$1,000–$2,000 per payout."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do card-funded payroll rails cost so much more than ACH?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Card funding passes interchange and processing fees through to the employer: Deel publishes 2.9% + $0.30 for US/EU cards and 3.9% + $0.30 for other international cards, compared to $5 flat for ACH or bank wire."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are FX conversion spreads included in platform seat fees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually no. Platform seat fees ($49/mo for Deel Contractors or $0/mo per non-US contractor on Gusto base plans) are billed separately from payout rail charges and FX conversion markups."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f5f7f9;
+      --line: #dfe3e8;
+      --line-dark: #c4cbd3;
+      --text: #17202a;
+      --text-muted: #52606d;
+      --text-light: #7b8794;
+      --blue: #0052cc;
+      --blue-hover: #0043a8;
+      --blue-bg: #eef4fc;
+      --green: #0e7a4b;
+      --green-bg: #eaf6f0;
+      --amber: #9a4a06;
+      --amber-bg: #fdf5eb;
+      --amber-line: #f0d1ad;
+      --radius: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nav { border-bottom: 1px solid var(--line); background: #fff; }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.015em;
+    }
+    .brand-sq { width: 22px; height: 22px; border-radius: 5px; background: var(--blue); display: inline-block; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.875rem; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+
+    .curr-picker { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); }
+    .curr-picker select {
+      border: 1px solid var(--line-dark);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .page { max-width: 1140px; margin: 0 auto; padding: 28px 20px 56px; }
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .page-head h1 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin: 0 0 4px; letter-spacing: -0.02em; }
+    .page-head p { margin: 0; color: var(--text-muted); font-size: 0.94rem; max-width: 640px; }
+    .fx-chip {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .fx-chip strong { color: var(--text); }
+
+    .calc-grid { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .form-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .form-label-row label { font-size: 0.84rem; font-weight: 600; color: var(--text); }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line-dark);
+      border-radius: 6px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .input-wrap:focus-within { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(0,82,204,0.12); }
+    .input-prefix, .input-suffix { padding: 0 10px; font-size: 0.82rem; color: var(--text-muted); background: #fafbfc; height: 38px; display: flex; align-items: center; border-right: 1px solid var(--line); }
+    .input-suffix { border-right: 0; border-left: 1px solid var(--line); }
+    .input-wrap input[type="number"], .input-wrap select {
+      border: 0;
+      outline: none;
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] { width: 100%; margin-top: 6px; accent-color: var(--blue); cursor: pointer; }
+    .field-help { font-size: 0.74rem; color: var(--text-light); margin-top: 4px; }
+    .sep { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) { .summary-strip { grid-template-columns: 1fr; } }
+    .qs {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .qs.best { border-color: #b7e1cd; background: var(--green-bg); }
+    .qs .k { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .qs .v { font-size: 1.35rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .qs.best .v { color: var(--green); }
+    .qs .s { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+    .tbl-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+    th {
+      background: var(--panel);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar-track { width: 100%; min-width: 90px; height: 8px; background: #edf1f5; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--blue); border-radius: 4px; }
+    .bar-fill.best { background: var(--green); }
+    .badge-best {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green);
+      text-transform: uppercase;
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: var(--blue-bg);
+      border: 1px solid #d4e3f8;
+      font-size: 0.84rem;
+      color: #1b3a66;
+    }
+
+    .action-row { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line-dark);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--panel); }
+    .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .toast { font-size: 0.8rem; font-weight: 600; color: var(--green); opacity: 0; transition: opacity 0.2s; }
+    .toast.show { opacity: 1; }
+
+    .info-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 820px) { .info-section { grid-template-columns: 1fr; } }
+    .info-section h2 { font-size: 1.05rem; margin: 0 0 12px; }
+    details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    summary { font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    details p { font-size: 0.84rem; color: var(--text-muted); margin: 6px 0 2px; }
+    .src-list { margin: 0; padding-left: 18px; font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; }
+    .src-list strong { color: var(--text); }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--text-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-sq" aria-hidden="true"></span>
+        LedgerNorth
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="./">All tools</a>
+          <a href="eor-vs-contractor-calculator.html">EOR vs Contractor</a>
+          <a href="eor-deposit-cashflow-planner.html">Deposit Planner</a>
+          <a href="local-entity-vs-eor-breakeven.html">Entity Breakeven</a>
+        </div>
+        <div class="curr-picker">
+          <label for="currencySelect">Currency</label>
+          <select id="currencySelect" aria-label="Select currency">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="CAD">CAD (CA$)</option>
+            <option value="AUD">AUD (A$)</option>
+            <option value="SGD">SGD (S$)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>FX Payout Fee Comparator</h1>
+        <p>Compare recurring transfer fees, percentage FX spreads, and effective fee rates across common international contractor payout rails.</p>
+      </div>
+      <div class="fx-chip">FX: <strong id="fxText">1 USD = $1.00</strong> (24 Dec 2026)</div>
+    </div>
+
+    <div class="calc-grid">
+      <aside class="form-box" aria-label="Payout parameters">
+        <div class="form-group">
+          <div class="form-label-row"><label for="contractorsNum">International contractors</label></div>
+          <div class="input-wrap">
+            <input type="number" id="contractorsNum" min="1" max="100" value="5" />
+            <span class="input-suffix">contractors</span>
+          </div>
+          <input type="range" id="contractorsRange" min="1" max="30" value="5" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row"><label for="invoiceNum">Average invoice amount (USD base)</label></div>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="invoiceNum" min="100" max="25000" step="100" value="3500" />
+            <span class="input-suffix">USD</span>
+          </div>
+          <input type="range" id="invoiceRange" min="500" max="15000" step="250" value="3500" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row"><label for="freqSelect">Payout frequency</label></div>
+          <div class="input-wrap">
+            <select id="freqSelect">
+              <option value="1" selected>Monthly (12 payouts/yr)</option>
+              <option value="2">Bi-weekly / Semi-monthly (24/yr)</option>
+            </select>
+          </div>
+          <div class="field-help">More frequent payouts multiply flat per-batch fees.</div>
+        </div>
+
+        <hr class="sep" />
+
+        <div class="form-group">
+          <div class="form-label-row"><label for="customSpreadNum">Custom FX spread to benchmark</label></div>
+          <div class="input-wrap">
+            <input type="number" id="customSpreadNum" min="0" max="8" step="0.1" value="1.0" />
+            <span class="input-suffix">%</span>
+          </div>
+          <input type="range" id="customSpreadRange" min="0" max="5" step="0.1" value="1.0" />
+          <div class="field-help">Test your bank or broker's quoted FX markup against published rails.</div>
+        </div>
+      </aside>
+
+      <section aria-live="polite">
+        <div class="summary-strip">
+          <div class="qs best">
+            <div class="k">Lowest Annual Rail Cost</div>
+            <div class="v" id="qsBestAnnual">$0</div>
+            <div class="s" id="qsBestName">—</div>
+          </div>
+          <div class="qs">
+            <div class="k">Annual Payout Volume</div>
+            <div class="v" id="qsVolume">$0</div>
+            <div class="s" id="qsCount">—</div>
+          </div>
+          <div class="qs">
+            <div class="k">Potential Annual Spread Saved</div>
+            <div class="v" id="qsSavings">$0</div>
+            <div class="s">Cheapest vs highest rail</div>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Payout / Funding Rail</th>
+                <th class="num">Fee Rule</th>
+                <th class="num">Monthly Fee</th>
+                <th class="num">Annual Fee</th>
+                <th class="num">Eff. %</th>
+                <th>Relative Cost</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="note-box" id="insightNote"></div>
+
+        <div class="action-row">
+          <div class="btn-group">
+            <button type="button" class="btn btn-blue" id="copyBtn">Copy comparison</button>
+            <button type="button" class="btn" id="csvBtn">Download CSV</button>
+          </div>
+          <span class="toast" id="toast"></span>
+        </div>
+      </section>
+    </div>
+
+    <div class="info-section">
+      <div id="faq">
+        <h2>Frequently asked questions</h2>
+        <details open>
+          <summary>Which rail wins for small vs. large invoices?</summary>
+          <p>Percentage-based rails stay cheaper on tiny one-off payouts, while flat batch fees ($5 ACH/wire) save thousands per year once invoice volume passes ~$1,000–$2,000 per month.</p>
+        </details>
+        <details>
+          <summary>Are seat fees included in this FX comparison?</summary>
+          <p>No — this comparator isolates payment rail and FX transfer costs. To compare platform seat fees alongside payouts, use the <a href="eor-vs-contractor-calculator.html" style="color:var(--blue);">EOR vs Contractor Calculator</a>.</p>
+        </details>
+        <details>
+          <summary>Why do card funding rates look so steep?</summary>
+          <p>Deel's published card funding fees (2.9% + $0.30 US/EU, 3.9% + $0.30 international) pass card-network interchange costs directly through on total invoice volume.</p>
+        </details>
+      </div>
+      <div>
+        <h2>Published fee references (December 2026)</h2>
+        <ul class="src-list">
+          <li><strong>Deel Funding Rails</strong> (<em>deel.com/pricing</em>): $5 flat ACH/wire batch fee; 2.9% + $0.30 US/EU card; 3.9% + $0.30 other international cards.</li>
+          <li><strong>Gusto International Contractor Rails</strong> (<em>gusto.com</em> Help Center): $5 US bank; 0.75%–1.5% USD local bank ($15 min, $100 max); 1.5%–2% local currency; 1.5% Wise/crypto; 2% India UPI/GCash/Maya.</li>
+          <li><strong>FX spot reference:</strong> 24 Dec 2026 reference rates converted from USD base calculations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <span>LedgerNorth &middot; Last verified December 2026 &middot; <a href="./#methodology" style="color:inherit;">Methodology &amp; Data Sources</a> &middot; <a href="eor-vs-contractor-calculator.html" style="color:inherit;">EOR vs Contractor</a> &middot; <a href="local-entity-vs-eor-breakeven.html" style="color:inherit;">Entity Breakeven</a></span>
+      <span>Disclaimer: Published starting rates only. Planning estimates—not legal, tax, or financial advice.</span>
+    </footer>
+  </main>
+
+  <script>
+    const FX = {
+      USD: { rate: 1.0, loc: 'en-US' },
+      EUR: { rate: 0.9349, loc: 'en-IE' },
+      GBP: { rate: 0.7824, loc: 'en-GB' },
+      INR: { rate: 92.8614, loc: 'en-IN' },
+      CAD: { rate: 1.4348, loc: 'en-CA' },
+      AUD: { rate: 1.5353, loc: 'en-AU' },
+      SGD: { rate: 1.2989, loc: 'en-SG' }
+    };
+
+    let curr = 'USD';
+    let lastRows = [];
+
+    const rateNow = () => FX[curr].rate;
+    const fmt = (usd) => new Intl.NumberFormat(FX[curr].loc, {
+      style: 'currency',
+      currency: curr,
+      maximumFractionDigits: 0
+    }).format(usd * rateNow());
+
+    function syncPair(numId, rangeId) {
+      const n = document.getElementById(numId);
+      const r = document.getElementById(rangeId);
+      n.addEventListener('input', () => {
+        const v = Number(n.value);
+        if (!Number.isNaN(v)) r.value = Math.min(Math.max(v, Number(r.min)), Number(r.max));
+        render();
+      });
+      r.addEventListener('input', () => {
+        n.value = r.value;
+        render();
+      });
+    }
+
+    function render() {
+      const count = Math.max(1, Number(document.getElementById('contractorsNum').value) || 1);
+      const inv = Math.max(100, Number(document.getElementById('invoiceNum').value) || 100);
+      const freq = Number(document.getElementById('freqSelect').value) || 1;
+      const customPct = Math.max(0, Number(document.getElementById('customSpreadNum').value) || 0);
+
+      document.getElementById('fxText').textContent = `1 USD = ${curr === 'USD' ? '$1.00' : rateNow().toFixed(curr === 'INR' ? 2 : 4) + ' ' + curr}`;
+
+      const monthlyVol = count * inv * freq;
+      const annualVol = monthlyVol * 12;
+
+      const rails = [
+        { name: 'Deel ACH / Wire (Batch)', rule: '$5 flat / batch', monthly: 5 * freq },
+        { name: 'Gusto US Bank Transfer', rule: '$5 / payout', monthly: count * 5 * freq },
+        { name: 'Gusto USD Local Bank (Mid 1.125%)', rule: '$15 min–$100 max', monthly: count * Math.min(100, Math.max(15, inv * 0.01125)) * freq },
+        { name: `Custom Bank / Broker (${customPct.toFixed(1)}%)`, rule: `${customPct.toFixed(1)}% spread`, monthly: monthlyVol * (customPct / 100) },
+        { name: 'Gusto Wise / Crypto Wallet', rule: '1.5% / payout', monthly: monthlyVol * 0.015 },
+        { name: 'Gusto Local Currency (Mid 1.75%)', rule: '1.5%–2.0%', monthly: monthlyVol * 0.0175 },
+        { name: 'Gusto UPI / GCash / Maya', rule: '2.0% / payout', monthly: monthlyVol * 0.02 },
+        { name: 'Deel Card Funding (US/EU)', rule: '2.9% + $0.30', monthly: (monthlyVol * 0.029) + (0.30 * freq) },
+        { name: 'Deel Card Funding (Int\'l)', rule: '3.9% + $0.30', monthly: (monthlyVol * 0.039) + (0.30 * freq) }
+      ].map((r) => ({
+        ...r,
+        annual: r.monthly * 12,
+        effPct: annualVol > 0 ? (r.monthly * 12 / annualVol) * 100 : 0
+      })).sort((a, b) => a.annual - b.annual);
+
+      lastRows = rails;
+      const best = rails[0];
+      const worst = rails[rails.length - 1];
+
+      document.getElementById('qsBestAnnual').textContent = fmt(best.annual);
+      document.getElementById('qsBestName').textContent = best.name;
+      document.getElementById('qsVolume').textContent = fmt(annualVol);
+      document.getElementById('qsCount').textContent = `${count} contractors × ${12 * freq} payouts/yr`;
+      document.getElementById('qsSavings').textContent = fmt(worst.annual - best.annual);
+
+      const maxAnnual = Math.max(1, worst.annual);
+      document.getElementById('tbody').innerHTML = rails.map((r, i) => `
+        <tr>
+          <td><strong>${r.name}</strong>${i === 0 ? '<span class="badge-best">Lowest</span>' : ''}</td>
+          <td class="num">${r.rule}</td>
+          <td class="num">${fmt(r.monthly)}</td>
+          <td class="num"><strong>${fmt(r.annual)}</strong></td>
+          <td class="num">${r.effPct.toFixed(2)}%</td>
+          <td><div class="bar-track"><div class="bar-fill ${i === 0 ? 'best' : ''}" style="width:${Math.max(2, (r.annual / maxAnnual) * 100).toFixed(1)}%"></div></div></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('insightNote').innerHTML = `On <strong>${fmt(annualVol)}</strong> annual payout volume, switching from <strong>${worst.name}</strong> to <strong>${best.name}</strong> reduces transfer &amp; FX fees by <strong>${fmt(worst.annual - best.annual)}/year</strong> (${(worst.effPct - best.effPct).toFixed(2)} percentage points).`;
+    }
+
+    syncPair('contractorsNum', 'contractorsRange');
+    syncPair('invoiceNum', 'invoiceRange');
+    syncPair('customSpreadNum', 'customSpreadRange');
+
+    document.getElementById('currencySelect').addEventListener('change', (e) => { curr = e.target.value; render(); });
+    document.getElementById('freqSelect').addEventListener('change', render);
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const lines = [
+        `LedgerNorth — FX Payout Fee Comparison (${curr})`,
+        ...lastRows.map((r) => `${r.name}: ${fmt(r.monthly)}/mo | ${fmt(r.annual)}/yr (${r.effPct.toFixed(2)}%)`)
+      ];
+      try { await navigator.clipboard.writeText(lines.join('\n')); } catch (e) {}
+      const t = document.getElementById('toast');
+      t.textContent = `Copied (${curr})`;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    });
+
+    document.getElementById('csvBtn').addEventListener('click', () => {
+      const rNow = rateNow();
+      const head = ['Rail', 'Rule', `Monthly_${curr}`, `Annual_${curr}`, 'Effective_Pct'];
+      const rows = lastRows.map((x) => [`"${x.name}"`, `"${x.rule}"`, Math.round(x.monthly * rNow), Math.round(x.annual * rNow), x.effPct.toFixed(2)]);
+      const csv = [head.join(','), ...rows.map((a) => a.join(','))].join('\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fx-payout-fee-comparison-${curr.toLowerCase()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    render();
+  </script>
+</body>
+</html>

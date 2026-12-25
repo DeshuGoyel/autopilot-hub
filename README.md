@@ -7,6 +7,8 @@ Free, zero-login client-side calculators and verified 2026 migration guides cove
 - **[LedgerNorth Calculator Hub](https://deshugoyel.github.io/autopilot-hub/)** — Central index of free client-side utility calculators.
 - **[EOR vs Contractor Calculator](https://deshugoyel.github.io/autopilot-hub/eor-vs-contractor-calculator.html)** — Compare international contractor vs Employer of Record (EOR) total hiring cost.
 - **[EOR Deposit Cashflow Planner](https://deshugoyel.github.io/autopilot-hub/eor-deposit-cashflow-planner.html)** — 12-month hiring ramp and refundable security deposit cashflow planner across 7 currencies.
+- **[FX Payout Fee Comparator](https://deshugoyel.github.io/autopilot-hub/fx-payout-fee-comparator.html)** — Compare international contractor transfer fees and FX spreads across ACH/wire, local bank, Wise/crypto, and cards.
+- **[Local Entity vs. EOR Breakeven Calculator](https://deshugoyel.github.io/autopilot-hub/local-entity-vs-eor-breakeven.html)** — Estimate headcount and timeline breakeven for opening a local subsidiary vs ongoing EOR fees.
 
 ## Guides
 
