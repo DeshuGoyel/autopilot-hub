@@ -114,10 +114,10 @@
       border: 1px solid var(--line-dark);
       border-radius: var(--radius);
       background: #fff;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
-    .featured-copy { max-width: 620px; }
+    .featured-copy { max-width: 640px; }
     .tag {
       display: inline-block;
       font-size: 0.72rem;
@@ -128,24 +128,10 @@
       border-radius: 4px;
       margin-bottom: 8px;
     }
-    .tag-live {
-      color: var(--green);
-      background: var(--green-bg);
-    }
-    .tag-planned {
-      color: var(--text-muted);
-      background: var(--panel);
-      border: 1px solid var(--line);
-    }
-    .featured h3 {
-      font-size: 1.2rem;
-      margin: 0 0 6px;
-    }
-    .featured p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
+    .tag-live { color: var(--green); background: var(--green-bg); }
+    .tag-planned { color: var(--text-muted); background: var(--panel); border: 1px solid var(--line); }
+    .featured h3 { font-size: 1.16rem; margin: 0 0 6px; }
+    .featured p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
     .cta {
       display: inline-block;
       padding: 10px 18px;
@@ -161,28 +147,19 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-bottom: 42px;
+      margin: 26px 0 42px;
     }
-    @media (max-width: 820px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
     .tile {
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
       background: var(--panel);
     }
-    .tile h3 {
-      font-size: 0.96rem;
-      margin: 0 0 6px;
-    }
-    .tile p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
+    .tile h3 { font-size: 0.96rem; margin: 0 0 6px; }
+    .tile p { font-size: 0.84rem; color: var(--text-muted); margin: 0; }
 
     .about-grid {
       display: grid;
@@ -191,18 +168,9 @@
       padding-top: 28px;
       border-top: 1px solid var(--line);
     }
-    @media (max-width: 780px) {
-      .about-grid { grid-template-columns: 1fr; }
-    }
-    .about-grid p, .about-grid li {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-    .about-grid ul {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      line-height: 1.7;
-    }
+    @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-grid p, .about-grid li { font-size: 0.88rem; color: var(--text-muted); }
+    .about-grid ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.7; }
     .about-grid strong { color: var(--text); }
 
     footer {
@@ -240,7 +208,8 @@
     </section>
 
     <section id="tools">
-      <h2 class="sec-title">Available calculator</h2>
+      <h2 class="sec-title">Available calculators</h2>
+
       <div class="featured">
         <div class="featured-copy">
           <span class="tag tag-live">Live</span>
@@ -250,13 +219,17 @@
         <a class="cta" href="eor-vs-contractor-calculator.html">Open calculator</a>
       </div>
 
-      <h2 class="sec-title">Upcoming calculators</h2>
-      <div class="grid">
-        <div class="tile">
-          <span class="tag tag-planned">Planned</span>
+      <div class="featured">
+        <div class="featured-copy">
+          <span class="tag tag-live">Live</span>
           <h3>EOR Deposit Cashflow Planner</h3>
-          <p>Model upfront 1.0–1.5 month security deposits across staggered hiring schedules and multi-country payroll dates.</p>
+          <p>Model 12-month cash outflows and refundable 1.0–1.5 month security deposits across staggered international hiring plans and check payroll reserve runway.</p>
         </div>
+        <a class="cta" href="eor-deposit-cashflow-planner.html">Open planner</a>
+      </div>
+
+      <h2 class="sec-title" style="margin-top:26px;">Upcoming calculators</h2>
+      <div class="grid">
         <div class="tile">
           <span class="tag tag-planned">Planned</span>
           <h3>FX Payout Fee Comparator</h3>
@@ -276,7 +249,7 @@
         <p>Every model starts from publicly listed vendor pricing pages and official help center documentation, verified and timestamped inside each tool. No affiliate placements or sponsored rankings are used in these base reference calculators.</p>
         <ul>
           <li><strong>Base math:</strong> Computed in USD from published starting rate cards.</li>
-          <li><strong>Currency conversion:</strong> Uses dated spot reference rates with an inline manual override.</li>
+          <li><strong>Currency conversion:</strong> Uses dated spot reference rates with an inline manual override where supported.</li>
           <li><strong>Exclusions:</strong> Custom enterprise discounts, country-specific severance rules, and local tax filings vary by quote.</li>
         </ul>
       </div>
